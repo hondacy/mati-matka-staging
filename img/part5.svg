@@ -1,0 +1,21 @@
+<!-- part 5 icon: a space station with a ring, modules and solar wings -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="p5bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1236"/><stop offset="1" stop-color="#1f2a5c"/></linearGradient>
+    <radialGradient id="p5earth" cx=".4" cy=".3" r=".7"><stop offset="0" stop-color="#7fd0f0"/><stop offset=".8" stop-color="#1f6fb0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#p5bg)"/>
+  <g fill="#fff"><circle cx="70" cy="80" r="3"/><circle cx="420" cy="70" r="2.5"/><circle cx="460" cy="190" r="2"/><circle cx="90" cy="230" r="2"/><circle cx="380" cy="130" r="1.8"/></g>
+  <circle cx="256" cy="640" r="250" fill="url(#p5earth)"/>
+  <ellipse cx="256" cy="250" rx="190" ry="62" fill="none" stroke="#e9eef7" stroke-width="22"/>
+  <ellipse cx="256" cy="250" rx="190" ry="62" fill="none" stroke="#ffe58a" stroke-width="6" stroke-dasharray="14 22"/>
+  <rect x="96" y="226" width="320" height="48" rx="24" fill="#e9eef7" stroke="#2d3454" stroke-width="8"/>
+  <g stroke="#2d3454" stroke-width="7" stroke-linejoin="round">
+    <rect x="40" y="130" width="70" height="100" fill="#2d6bd6"/><rect x="40" y="270" width="70" height="100" fill="#2d6bd6"/>
+    <rect x="402" y="130" width="70" height="100" fill="#2d6bd6"/><rect x="402" y="270" width="70" height="100" fill="#2d6bd6"/>
+    <rect x="200" y="140" width="56" height="86" rx="14" fill="#ff8a3d"/><rect x="268" y="274" width="56" height="86" rx="14" fill="#22a6b3"/>
+    <path d="M300,226 a40,40 0 0 1 80,0 Z" fill="#8ff0b0" opacity=".85"/>
+  </g>
+  <path d="M75,230 v40 M437,230 v40" stroke="#9aa6c2" stroke-width="10"/>
+  <g fill="#ffe58a"><circle cx="150" cy="250" r="8"/><circle cx="190" cy="250" r="8"/><circle cx="330" cy="250" r="8"/><circle cx="370" cy="250" r="8"/></g>
+</svg>

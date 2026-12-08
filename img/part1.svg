@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14205a"/><stop offset=".45" stop-color="#4f86d6"/><stop offset="1" stop-color="#cfeaf8"/></linearGradient>
+    <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <g fill="#fff"><circle cx="70" cy="60" r="3"/><circle cx="150" cy="100" r="2"/><circle cx="430" cy="70" r="3"/><circle cx="380" cy="140" r="2"/></g>
+    <g fill="#fff"><ellipse cx="110" cy="250" rx="54" ry="20"/><circle cx="88" cy="238" r="22"/><circle cx="120" cy="230" r="28"/></g>
+    <path d="M0,420 Q130,390 256,415 T512,410 L512,512 L0,512 Z" fill="#7cc25a"/>
+    <path d="M0,452 Q140,436 270,456 T512,450 L512,512 L0,512 Z" fill="#5fa843"/>
+    <!-- lab -->
+    <rect x="40" y="350" width="120" height="80" rx="8" fill="#f3f0ea" stroke="#2d3454" stroke-width="7"/>
+    <rect x="32" y="338" width="136" height="20" rx="6" fill="#7c5cd6" stroke="#2d3454" stroke-width="7"/>
+    <rect x="60" y="372" width="30" height="26" rx="4" fill="#8fd3f4" stroke="#2d3454" stroke-width="5"/><rect x="110" y="372" width="30" height="26" rx="4" fill="#8fd3f4" stroke="#2d3454" stroke-width="5"/>
+    <!-- dish -->
+    <g transform="translate(205,330) rotate(-30)"><path d="M-30,-8 Q0,30 30,-8 Z" fill="#e9eef7" stroke="#2d3454" stroke-width="6"/><line x1="0" y1="10" x2="0" y2="-26" stroke="#2d3454" stroke-width="5"/></g>
+    <!-- tower + rocket -->
+    <rect x="390" y="150" width="24" height="270" fill="none" stroke="#e0434f" stroke-width="8"/>
+    <path d="M390,190 l24,40 M390,250 l24,40 M390,310 l24,40 M390,370 l24,40" stroke="#e0434f" stroke-width="6"/>
+    <rect x="270" y="410" width="160" height="22" rx="5" fill="#6b7190" stroke="#2d3454" stroke-width="6"/>
+    <g transform="translate(330,250)">
+      <path d="M-26,80 L-56,150 L-26,140 Z M26,80 L56,150 L26,140 Z" fill="#7c5cd6" stroke="#2d3454" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="-30" y="-20" width="60" height="170" rx="12" fill="#ff8a3d" stroke="#2d3454" stroke-width="8"/>
+      <circle cx="0" cy="30" r="15" fill="#bfe9ff" stroke="#2d3454" stroke-width="7"/>
+      <path d="M0,-96 L32,-20 L-32,-20 Z" fill="#f05478" stroke="#2d3454" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

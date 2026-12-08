@@ -1,0 +1,88 @@
+/* ===== כיתה ד' ספר 11 חלק 1 – "בונים בסיס על הירח!" (moon base, on top of ../../css/style.css + space theme) ===== */
+body.moon-theme { background-image: radial-gradient(circle at 80% 8%, rgba(95,180,255,.16) 0 130px, transparent 131px); }
+.scene.moon { box-shadow: none; border-radius: 0; max-width: none; margin: 0; }
+
+/* the moon tour as part of the background: drag the base sideways to reach other places on the Moon */
+.moonpan { position: relative; /* offsetLeft of the panels is measured from the strip */ display: flex; direction: ltr; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; max-width: 480px; margin: 0 auto;
+  border-radius: 28px; box-shadow: 0 0 0 3px rgba(207,203,194,.3), 0 10px 40px rgba(0,0,0,.5); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.moonpan::-webkit-scrollbar { display: none; }
+.moonpan.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.pan-panel { flex: 0 0 100%; position: relative; scroll-snap-align: start; direction: rtl; }
+.pan-moon { background: linear-gradient(#060918 0 30%, #bdb8ae 30% 100%); }
+.pan-moon .pan-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pan-thumbs { position: absolute; left: 0; right: 0; top: 0; height: 70vh; pointer-events: none; }
+.site-thumb { position: absolute; transform: translate(-50%, -50%); width: 34%; max-width: 150px; border: none; background: none; padding: 0; cursor: pointer; pointer-events: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; animation: thumbFloat 3.4s ease-in-out infinite; }
+.site-thumb:nth-child(2) { animation-delay: -1.7s; }
+.thumb-img { display: block; width: 100%; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #1b2038; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+.thumb-img svg { width: 100%; height: 100%; display: block; }
+.thumb-name { background: rgba(6,9,24,.8); color: #fff; font-weight: 800; font-size: .9rem; border-radius: 10px; padding: 2px 8px; white-space: nowrap; min-height: 1.2em; }
+.site-thumb:active .thumb-img { transform: scale(.94); }
+@keyframes thumbFloat { 50% { transform: translate(-50%, calc(-50% - 6px)); } }
+.site-card-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(3,5,15,.7); display: flex; align-items: center; justify-content: center; padding: 14px; animation: fadeIn .25s; }
+@keyframes fadeIn { from { opacity: 0; } }
+.site-card-pop { position: relative; width: min(100%, 420px); max-height: 94vh; overflow: auto; background: #0b1236; border-radius: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.6); animation: bubbleIn .35s ease-out; }
+.site-card-pop .site-art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; }
+.site-card-pop .site-label { position: absolute; top: 10px; left: 50px; right: 50px; text-align: center; background: rgba(6,9,24,.72); color: #fff; border-radius: 14px; padding: 6px 8px; }
+.site-card-pop .site-label b { display: block; font-size: 1.15rem; }
+.site-card-pop .site-label small { opacity: .8; }
+.site-card-x { position: absolute; top: 10px; left: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,.9); font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+.site-fact { color: #e6ecff; margin: 10px 16px 4px; line-height: 1.6; }
+.site-card-pop .site-go { display: block; margin: 10px auto 16px; }
+.site-go.got { background: var(--green); }
+body.pan-away .alien, body.pan-away .alien-hint, body.pan-away .space-bubble { opacity: 0; pointer-events: none; }
+.alien, .alien-hint { transition: opacity .3s; }
+.earth-spin { animation: earthBob 6s ease-in-out infinite; }
+@keyframes earthBob { 50% { transform: translateY(-4px); } }
+.mod { opacity: .75; }
+.mod.built { opacity: 1; animation: modPop .6s ease-out; }
+@keyframes modPop { from { transform: scale(.4); } }
+.signal2 { animation: signal 1.4s ease-in-out infinite; }
+.moon-done { background: #ffe28a; color: var(--ink); }
+
+/* rovers: tap -> long, slow low-gravity jump */
+.rover { position: absolute; width: 18%; max-width: 86px; transform: translate(-50%, -50%); z-index: 2; border: none; background: none; padding: 0; cursor: pointer; will-change: transform, left; }
+.rover svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.rover .wheel2 { animation: spin 1.2s linear infinite; }
+.rover .rx { display: none; }
+.rover.air .rx { display: inline; }
+.rover.air .reye { display: none; }
+.rover.air .wheel2 { animation-duration: .25s; }
+.rover .rstars { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); font-size: .85rem; opacity: 0; pointer-events: none; white-space: nowrap; }
+.rover.air .rstars { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* the alien joke teller */
+.alien { position: fixed; left: 0; top: 0; width: 96px; z-index: 30; border: none; background: none; padding: 0; cursor: pointer; will-change: transform; }
+.alien svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }
+.alien .antennae { animation: twinkle 1.4s ease-in-out infinite; }
+.alien .aeyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+.alien .aarm-l { animation: wave 1.6s ease-in-out infinite; transform-origin: 30px 102px; }
+@keyframes wave { 50% { transform: rotate(-16deg); } }
+.alien.boing svg { animation: boing .45s ease-out; }
+@keyframes boing { 40% { transform: scale(1.15, .9); } 70% { transform: scale(.95, 1.08); } }
+.alien.laugh svg { animation: laugh .2s linear 6; }
+.alien.wiggle svg { animation: wiggle .3s ease-in-out; }
+.bunny-hint { position: fixed; left: 0; top: 0; z-index: 31; pointer-events: none; background: #fff; color: var(--ink); border-radius: 14px; padding: 4px 10px; font-weight: 800; font-size: .9rem; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.space-bubble { position: fixed; left: 12px; right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); top: auto; z-index: 32; max-width: 520px; margin: 0 auto; color: var(--ink); }
+.space-bubble::after { display: none; }
+
+/* base badge after a mission */
+.badge-svg { display: block; margin: 6px auto; overflow: visible; }
+
+/* moon tour */
+.moonmap { position: relative; width: min(92vw, 380px); aspect-ratio: 1; margin: 6px auto 12px; }
+.moonmap svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 22px rgba(255,255,255,.18)); }
+.pin { position: absolute; transform: translate(-50%, -50%); border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.pin span { width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 4px solid var(--purple); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+.pin small { margin-top: 2px; background: rgba(11,18,54,.85); color: #fff; border-radius: 8px; padding: 1px 6px; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.pin.got span { border-color: var(--green); }
+.pin.got span::after { content: '💎'; position: absolute; top: -8px; right: -8px; font-size: .9rem; }
+.btn.far-side { display: block; margin: 0 auto 10px; background: #2a2f4f; color: #fff; }
+.btn.far-side.got::after { content: ' 💎'; }
+.site-svg { width: 100%; height: auto; display: block; border-radius: 12px; margin-bottom: 8px; }
+.site-card p { line-height: 1.7; margin: 6px 0; }
+.site-q .options { grid-template-columns: 1fr 1fr; }
+
+.all-done { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap;
+  background: rgba(255,226,138,.95); color: #6a3b00; font-weight: 800; padding: 6px 16px; border-radius: 999px; }

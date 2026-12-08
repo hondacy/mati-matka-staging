@@ -1,0 +1,84 @@
+/* ===== כיתה ד' ספר 10 חלק 2 – "מנווטים למטרה!" (space theme on top of ../../css/style.css) ===== */
+/* (dark space theme base lives in ../../css/style.css – shared with part 3) */
+.finale-burst.small { width: 140px; height: 140px; }
+
+/* scene */
+.scene.space { box-shadow: 0 0 0 3px rgba(127,211,255,.25), 0 10px 40px rgba(0,0,0,.5); }
+.comet { animation: comet 7s linear infinite; }
+@keyframes comet { from { transform: translate(-80px, 120px); } to { transform: translate(520px, -60px); } }
+.warp { position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image: linear-gradient(to bottom, rgba(255,255,255,.9), rgba(255,255,255,0));
+  -webkit-mask: radial-gradient(circle, #000 1px, transparent 1.6px) 0 0 / 46px 60px;
+          mask: radial-gradient(circle, #000 1px, transparent 1.6px) 0 0 / 46px 60px;
+  animation: warp 2.2s linear infinite; }
+.warp.w2 { -webkit-mask-size: 71px 97px; mask-size: 71px 97px; animation-duration: 3.4s; opacity: .4; }
+@keyframes warp { to { -webkit-mask-position: 0 60px; mask-position: 0 60px; } }
+.warp.w2 { animation-name: warp2; }
+@keyframes warp2 { to { -webkit-mask-position: 0 97px; mask-position: 0 97px; } }
+
+/* moving targets */
+.tg { position: absolute; transform: translate(-50%, -50%); z-index: 2; border: none; background: none; padding: 0; }
+.tg:not(.hit) .tgt { animation: drift var(--d, 6s) ease-in-out infinite alternate; }
+@keyframes drift { 0% { transform: translateX(-18px); } 100% { transform: translateX(18px); } }
+.tgt { position: relative; display: block; width: 76px; height: 76px; }
+.tgt svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.tgt .spin { animation: spin 6s linear infinite; transform-origin: 0 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tg.locked .tgt { filter: grayscale(.85) brightness(.75); }
+.tg.current .tgt::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 4px dashed #ffc83c; animation: spin 5s linear infinite; }
+.tg.hit .tgt svg .rays { animation: rays2 1.8s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes rays2 { 50% { transform: scale(1.15) rotate(10deg); } }
+.tg .tick { position: absolute; bottom: -4px; right: -4px; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff;
+  font-style: normal; font-weight: 800; display: grid; place-items: center; border: 3px solid #fff; }
+.tg .tag {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 130px; padding: 7px 10px; border-radius: 14px; text-align: right;
+  background: rgba(255,255,255,.93); box-shadow: 0 4px 14px rgba(0,0,0,.35); display: flex; flex-direction: column; line-height: 1.25; color: var(--ink);
+}
+.tg.tag-left .tag { right: 60px; }
+.tg.tag-right .tag { left: 60px; }
+.tg .tag b { color: var(--muted); font-size: .82rem; font-weight: 600; }
+.tg .tag span { font-weight: 800; font-size: 1rem; }
+.tg .tag small { color: var(--muted); font-size: .78rem; }
+.tg.locked .tag { opacity: .75; }
+.boom { position: absolute; transform: translate(-50%, -50%); width: 260px; height: 260px; z-index: 5; pointer-events: none; animation: boom 1.9s ease-out forwards; }
+.boom svg { width: 100%; height: 100%; }
+@keyframes boom { 0% { transform: translate(-50%, -50%) scale(.1); opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
+.all-done { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap;
+  background: rgba(255,226,138,.95); color: #6a3b00; font-weight: 800; padding: 6px 16px; border-radius: 999px; }
+
+/* our rocket */
+.rocket2 { position: absolute; width: 13%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none; animation: hoverR 1.6s ease-in-out infinite; }
+.rocket2 svg { width: 100%; display: block; }
+@keyframes hoverR { 50% { margin-top: -8px; } }
+.rocket2 .flame, .bunny .jet, .sfish .fjet { animation: flame .12s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes flame { to { transform: scaleY(1.35); } }
+
+/* the astronaut bunny */
+.bunny { position: fixed; left: 0; top: 0; width: 110px; z-index: 30; border: none; background: none; padding: 0; cursor: pointer; will-change: transform; }
+.bunny svg { width: 100%; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,.4)); }
+.bunny .ears { animation: ears 2.4s ease-in-out infinite; transform-origin: 100px 60px; }
+@keyframes ears { 50% { transform: rotate(4deg); } }
+.bunny .beyes { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+.bunny .arm-l { animation: wave 1.6s ease-in-out infinite; transform-origin: 60px 140px; }
+@keyframes wave { 50% { transform: rotate(-16deg); } }
+.bunny .antenna { animation: twinkle 1.2s ease-in-out infinite; }
+.bunny.boing svg { animation: boing .45s ease-out; }
+@keyframes boing { 40% { transform: scale(1.15, .9); } 70% { transform: scale(.95, 1.08); } }
+.bunny.laugh svg { animation: laugh .2s linear 6; }
+.bunny-hint { position: fixed; left: 0; top: 0; z-index: 31; pointer-events: none; background: #fff; color: var(--ink); border-radius: 14px; padding: 4px 10px; font-weight: 800; font-size: .9rem; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.space-bubble { position: fixed; left: 12px; right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); top: auto; z-index: 32; max-width: 520px; margin: 0 auto; color: var(--ink); }
+.space-bubble::after { display: none; }
+
+/* space fish */
+.sfish { position: fixed; left: 0; top: 0; width: 82px; z-index: 29; border: none; background: none; padding: 0; cursor: pointer; will-change: transform; }
+.sfish svg { width: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+.sfish .fbody { animation: swimw .5s ease-in-out infinite alternate; transform-origin: 60px 50px; }
+@keyframes swimw { to { transform: rotate(4deg); } }
+.sfish .bub { animation: bub 2s ease-in-out infinite; }
+.sfish .b2 { animation-delay: .7s; }
+@keyframes bub { 50% { transform: translateY(-4px); opacity: .3; } }
+.sfish .fx { display: none; }
+.sfish.dizzy .fx { display: inline; }
+.sfish.dizzy .feye { display: none; }
+.sfish .fstars { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-size: .9rem; opacity: 0; pointer-events: none; white-space: nowrap; }
+.sfish.dizzy .fstars { opacity: 1; }

@@ -1,0 +1,20 @@
+<!-- part 4 icon: a comet with a mine shaft and gems -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="p4bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1236"/><stop offset="1" stop-color="#1c1524"/></linearGradient>
+    <linearGradient id="p4tail" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe9ff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="p4rock" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a7a96"/><stop offset=".7" stop-color="#4a3f55"/><stop offset="1" stop-color="#2c2433"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#p4bg)"/>
+  <g fill="#fff"><circle cx="80" cy="90" r="3"/><circle cx="430" cy="420" r="2.5"/><circle cx="120" cy="420" r="2"/><circle cx="460" cy="120" r="2"/><circle cx="300" cy="60" r="2.5"/></g>
+  <path d="M470,40 L300,190 L360,250 Z" fill="url(#p4tail)"/>
+  <path d="M110,250 Q120,150 240,150 Q350,140 370,240 Q400,350 300,400 Q200,440 140,380 Q90,330 110,250 Z" fill="url(#p4rock)" stroke="#120d16" stroke-width="10"/>
+  <ellipse cx="200" cy="220" rx="26" ry="16" fill="#2c2433"/><ellipse cx="310" cy="330" rx="20" ry="12" fill="#2c2433"/>
+  <path d="M210,300 h70 v20 h-70 z" fill="#120d16"/><path d="M220,300 v-70 M270,300 v-70 M220,240 h50 M220,270 h50" stroke="#c98545" stroke-width="8"/>
+  <g stroke="#2d3454" stroke-width="5" stroke-linejoin="round">
+    <path d="M150,310 h40 l16,18 l-36,42 l-36,-42 Z" fill="#e0434f"/>
+    <path d="M300,240 h34 l14,16 l-31,36 l-31,-36 Z" fill="#3a6fc4"/>
+    <path d="M250,360 h30 l12,14 l-27,32 l-27,-32 Z" fill="#2e9e5b"/>
+  </g>
+  <path d="M160,316 l10,0 l-5,10 Z M308,246 l9,0 l-4,9 Z" fill="#fff" opacity=".8"/>
+</svg>

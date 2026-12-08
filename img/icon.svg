@@ -1,0 +1,60 @@
+<!-- the app icon: "מתי מטקה" mascot on a sky-and-sand background (used for the hub, the installed app and every page's favicon) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe3ff"/><stop offset=".72" stop-color="#e9f8ff"/><stop offset=".72" stop-color="#ffe3a8"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#isky)"/>
+  <circle cx="420" cy="86" r="34" fill="#ffc83c" opacity=".9"/>
+  <svg x="20" y="22" width="472" height="472" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="iface" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb63c"/></radialGradient>
+    <radialGradient id="iwood" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffd39b"/><stop offset="1" stop-color="#e7a25c"/></radialGradient>
+  </defs>
+  <g class="fit" transform="translate(-8 14) scale(.92) translate(22 0)">
+  <!-- the "ball": a little ringed planet, flying -->
+  <g transform="translate(96,102)">
+    <path d="M-66,44 q22,-6 34,-24 M-74,12 q24,0 38,-12" stroke="#22a6b3" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g transform="rotate(-22)">
+      <path d="M-54,0 A54,15 0 0 1 54,0" fill="none" stroke="#2d3454" stroke-width="17" stroke-linecap="round"/>
+      <path d="M-54,0 A54,15 0 0 1 54,0" fill="none" stroke="#ffc83c" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <circle r="30" fill="#ff8a3d" stroke="#2d3454" stroke-width="9"/>
+    <path d="M-27,-8 q27,8 54,0 M-24,12 q24,7 48,0" stroke="#f05478" stroke-width="6" fill="none" opacity=".7"/>
+    <path d="M-17,-15 q8,-7 18,-8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+    <g transform="rotate(-22)">
+      <path d="M-54,0 A54,15 0 0 0 54,0" fill="none" stroke="#2d3454" stroke-width="17" stroke-linecap="round"/>
+      <path d="M-54,0 A54,15 0 0 0 54,0" fill="none" stroke="#ffc83c" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- the matka: handle, then the round paddle (held up on the right) -->
+  <g transform="rotate(14 404 300)">
+    <rect x="389" y="236" width="30" height="128" rx="13" fill="#9b5b2a" stroke="#2d3454" stroke-width="9"/>
+    <path d="M389,300 h30 M389,322 h30 M389,344 h30" stroke="#f05478" stroke-width="7"/>
+    <circle cx="404" cy="162" r="90" fill="url(#iwood)" stroke="#2d3454" stroke-width="11"/>
+    <circle cx="404" cy="162" r="70" fill="none" stroke="#c98545" stroke-width="5" opacity=".6"/>
+    <g font-family="Arial, sans-serif" font-weight="900" font-size="58" fill="#7c5cd6" text-anchor="middle" dominant-baseline="central">
+      <text x="374" y="132">+</text><text x="434" y="130">−</text><text x="374" y="194">×</text><text x="434" y="194">÷</text>
+    </g>
+  </g>
+  <!-- arm from the face to the hand on the handle -->
+  <path d="M318,388 Q352,392 376,360" stroke="#2d3454" stroke-width="34" fill="none" stroke-linecap="round"/>
+  <path d="M318,388 Q352,392 376,360" stroke="#ffb63c" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <circle cx="380" cy="352" r="25" fill="#ffc83c" stroke="#2d3454" stroke-width="9"/>
+  <!-- the round face -->
+  <circle cx="190" cy="312" r="148" fill="url(#iface)" stroke="#2d3454" stroke-width="12"/>
+  <!-- sun cap -->
+  <path d="M70,238 Q190,112 310,238 Z" fill="#22a6b3" stroke="#2d3454" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M44,244 Q190,214 336,244 q-8,22 -22,22 Q190,242 66,266 q-16,0 -22,-22 Z" fill="#1b8a95" stroke="#2d3454" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="190" cy="170" r="13" fill="#ff8a3d" stroke="#2d3454" stroke-width="7"/>
+  <!-- eyes -->
+  <g>
+    <ellipse cx="140" cy="312" rx="27" ry="33" fill="#fff" stroke="#2d3454" stroke-width="9"/>
+    <ellipse cx="240" cy="312" rx="27" ry="33" fill="#fff" stroke="#2d3454" stroke-width="9"/>
+    <circle cx="147" cy="318" r="15" fill="#2d3454"/><circle cx="247" cy="318" r="15" fill="#2d3454"/>
+    <circle cx="153" cy="311" r="5.5" fill="#fff"/><circle cx="253" cy="311" r="5.5" fill="#fff"/>
+  </g>
+  <!-- cheeks and smile -->
+  <ellipse cx="92" cy="368" rx="22" ry="14" fill="#f05478" opacity=".45"/>
+  <ellipse cx="288" cy="368" rx="22" ry="14" fill="#f05478" opacity=".45"/>
+  <path d="M136,372 Q190,430 244,372 Q190,396 152,372 Z" fill="#f05478" stroke="#2d3454" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+</svg>
+</svg>
