@@ -22,7 +22,7 @@ function totalStars() { return Object.values(P.stations).reduce((s, x) => s + (x
 function updateStars() { document.getElementById('starCount').textContent = '⭐ ' + totalStars(); }
 function hasContent(st) { return !!(st.video || st.game || st.quiz); }
 function complete(st) { const p = sp(st.id); return (!st.game || p.game.stars > 0) && (!st.quiz || p.quiz.stars > 0); }
-function unlocked(i) { return CFG.allOpen || i === 0 || (hasContent(STATIONS[i]) && complete(STATIONS[i - 1])); }
+function unlocked(i) { return CFG.allOpen || window.DEV_OPEN || i === 0 || (hasContent(STATIONS[i]) && complete(STATIONS[i - 1])); }
 function starsHTML(n, max = 3) { let s = ''; for (let i = 0; i < max; i++) s += i < n ? '⭐' : '<span class="off">⭐</span>'; return s; }
 
 // time on task
@@ -117,13 +117,14 @@ function viewVideo(id) {
   $('#next').onclick = () => go(`#/s/${id}/${st.game ? 'game' : 'quiz'}`);
 }
 
-function viewGame(id) {
+function viewGame(id, start = 0) {   // start: open at this round (#/s/<id>/game/<n>, used by the test drawer)
   const st = STATIONS.find(s => s.id === id); activeStation = id;
   const rounds = window.curRounds = st.game.make ? st.game.make() : st.game.rounds;   // make(): a fresh set of rounds each play (review part); curRounds: for the tests
-  let r = 0, mistakes = 0, roundMistakes = 0, locked = false;
+  let r = Math.max(0, Math.min(rounds.length - 1, start | 0)), mistakes = 0, roundMistakes = 0, locked = false;
 
   function render() {
     const R = rounds[r], G = GAME_TYPES[R.type];
+    window.curRound = { kind: 'game', st: id, R, i: r, n: rounds.length };   // for the test drawer (devtools.js)
     roundMistakes = 0; locked = false;
     const MINE = CFG.mine;   // optional per-part game wrapper (part 4: dig for the gem, then strike the right answer to mine it)
     h(`<h2>🔧 ${st.game.title}</h2>${r === 0 ? helpMascot(st.game.help) : ''}
@@ -183,16 +184,17 @@ function viewGame(id) {
   render();
 }
 
-function viewQuiz(id) {
+function viewQuiz(id, start = 0) {   // start: open at this question (#/s/<id>/quiz/<n>)
   const st = STATIONS.find(s => s.id === id); activeStation = id;
   const gens = [];
   while (gens.length < st.quiz.count) gens.push(...shuffle(st.quiz.generators));
   const qs = gens.slice(0, st.quiz.count).map(g => g());
-  let i = 0, score = 0;
+  let i = Math.max(0, Math.min(qs.length - 1, start | 0)), score = 0;
   const wrongList = [];
 
   function render() {
     const q = qs[i];
+    window.curRound = { kind: 'quiz', st: id, q, i, n: qs.length };
     const vis = (q.visual || []).map(v => stickHTML({ ...v, readonly: true, small: true }) + (v.label ? `<div class="stick-label">${v.label}</div>` : '')).join('');
     h(`<h2>❓ ${st.quiz.title}</h2>
       <div class="progress"><div style="width:${(i / qs.length) * 100}%"></div></div>
@@ -294,8 +296,8 @@ function route() {
     const idx = STATIONS.indexOf(st);
     if (!st || !hasContent(st) || !unlocked(idx)) return viewMap();
     if (parts[2] === 'video' && st.video) return viewVideo(st.id);
-    if (parts[2] === 'game' && st.game) return viewGame(st.id);
-    if (parts[2] === 'quiz' && st.quiz) return viewQuiz(st.id);
+    if (parts[2] === 'game' && st.game) return viewGame(st.id, +parts[3] || 0);
+    if (parts[2] === 'quiz' && st.quiz) return viewQuiz(st.id, +parts[3] || 0);
     return viewStation(st.id);
   }
   if (parts[0] === 'parents') return viewParents();
