@@ -3,7 +3,7 @@
 // staging must never touch a child's real progress. On staging every storage key gets the prefix "stg:", a small
 // "גרסת בדיקה" badge shows, and (by tools/deploy.sh --staging) Google Tag Manager is not loaded at all.
 // BUILD is stamped by tools/deploy.sh: "<source commit> <date>".
-const BUILD = '5985502 2026-12-09';
+const BUILD = '698145c 2026-12-09';
 const ENV = { staging: /-staging(\/|$)/.test(location.pathname) };
 if (ENV.staging) {
   const P = 'stg:', S = Storage.prototype, get = S.getItem, set = S.setItem, del = S.removeItem;

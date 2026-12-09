@@ -85,6 +85,7 @@ function viewMap() {
       <a class="btn ghost" href="${partURL('g4-b12-p1')}">⬅ לחלק ד׳: כורים אבני חן בשביטים!</a>
     </div>
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
+    <button class="to-list" id="toList" aria-label="גלילה אל שלבי הבנייה"><span>שלבי הבנייה</span><b>👇</b></button>
     ${catHTML()}`);
   $('#muteBtn').onclick = (e) => { const m = Sound.toggleMute(); e.target.textContent = m ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'; };
   viewer3d = S3.viewer($('.st3d'), { dist: 25, spin: 0.004 });
@@ -92,6 +93,7 @@ function viewMap() {
   viewer3d.onTap = (hit) => { if (hit.tag != null) { location.hash = '#/build'; } };
   $('.st3d').addEventListener('pointerdown', () => { const t = $('.st-hint'); if (t) t.classList.add('gone'); }, { once: true });
   startDrones(); startCat();
+  scrollHintFor('.stages-title');
   const cur = $('.stage-card.current');
   if (cur && doneCount) setTimeout(() => scrollTo({ top: cur.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: 'smooth' }), 200);
 }
@@ -326,4 +328,12 @@ function finale(score, n, stars) {
     </div>`);
   viewer3d = S3.viewer($('.st3d'), { dist: 30, spin: 0.008 });
   viewer3d.setFaces(stationFaces());
+}
+
+// ---------- a bouncing arrow at the bottom of the screen: the list below the 3D view is easy to miss ----------
+function scrollHintFor(sel) {
+  const btn = $('#toList'), target = $(sel); if (!btn || !target) return;
+  btn.onclick = () => { Sound.pop(); scrollTo({ top: target.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); };
+  const upd = () => { if (!btn.isConnected) { removeEventListener('scroll', upd); return; } btn.classList.toggle('gone', target.getBoundingClientRect().top < innerHeight - 80); };
+  addEventListener('scroll', upd, { passive: true }); setTimeout(upd, 300); upd();
 }

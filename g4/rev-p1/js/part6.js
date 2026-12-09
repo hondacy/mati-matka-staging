@@ -172,11 +172,13 @@ function viewMap() {
       <a class="btn ghost" href="${partURL('g4-geo-p1')}">⬅ לחלק ה׳: בונים עיר בחלל!</a>
     </div>
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
+    <button class="to-list" id="toList" aria-label="גלילה לאימונים"><span>לאימונים</span><b>👇</b></button>
     ${catHTML()}`);
   $('#muteBtn').onclick = (e) => { const m = Sound.toggleMute(); e.target.textContent = m ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'; };
   $('#introBtn').onclick = () => playIntro(true);
   $('#decoBtn').onclick = () => { decoMode = !decoMode; selDecor = null; Sound.pop(); viewMapKeepView(); };
   startRoom(); startBots(); startCat(); renderDeco();
+  scrollHintFor('.stages-title');
   if (!introShown && !sessionStorage.getItem('mm_rev_intro')) playIntro(false);
 }
 let savedView = null;
@@ -410,4 +412,12 @@ function finale(score, n, stars) {
       <div class="row"><button class="btn green" data-go="#/">הביתה 🏠</button></div>
       ${donateLine()}
     </div>`);
+}
+
+// ---------- a bouncing arrow at the bottom of the screen: the list below the 3D view is easy to miss ----------
+function scrollHintFor(sel) {
+  const btn = $('#toList'), target = $(sel); if (!btn || !target) return;
+  btn.onclick = () => { Sound.pop(); scrollTo({ top: target.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); };
+  const upd = () => { if (!btn.isConnected) { removeEventListener('scroll', upd); return; } btn.classList.toggle('gone', target.getBoundingClientRect().top < innerHeight - 80); };
+  addEventListener('scroll', upd, { passive: true }); setTimeout(upd, 300); upd();
 }
