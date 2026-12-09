@@ -160,10 +160,11 @@ function finale(score, n, stars) {
   h(`<div class="finale">
       <div class="finale-burst"></div>
       <h1>יירוט מושלם! 💥</h1>
+      ${nextPartHTML(CFG.id)}
       <p class="sub" style="font-size:1.25rem">טיל החץ נבנה, שוגר ויירט את המטרה מחוץ לאטמוספירה.<br>השלמתם את כל 5 המשימות!</p>
       <div class="result-stars">${starsHTML(stars)}</div>
       <p class="sub">${score} תשובות נכונות מתוך ${n} בבדיקה האחרונה · סה״כ ${totalStars()} ⭐</p>
-      <div class="row"><button class="btn green" data-go="#/">לצפות ביירוט במפה 🚀</button><a class="btn" href="${partURL('g4-b10-p2')}">להמשך: מנווטים למטרה! 🎯</a></div>
+      <div class="row"><button class="btn green" data-go="#/">לצפות ביירוט במפה 🚀</button></div>
       ${donateLine()}
     </div>`);
 }

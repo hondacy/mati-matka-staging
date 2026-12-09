@@ -100,6 +100,7 @@ function viewMap() {
       <button class="btn ghost" id="muteBtn">${Sound.muted ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'}</button>
       <a class="btn ghost" href="${partURL('g4-b10-p2')}">⬅ לחלק ב׳: מנווטים למטרה!</a>
     </div>
+    ${STATIONS.every(st => !hasContent(st) || complete(st)) ? nextPartHTML(CFG.id) : ''}
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
     ${alienHTML()}`);
   $('#muteBtn').onclick = (e) => { const m = Sound.toggleMute(); e.target.textContent = m ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'; };
@@ -308,15 +309,58 @@ function viewExplore(args) {
 CFG.routes.explore = viewExplore;
 
 // ---------- finale ----------
+// ---------- the finale: two-way radio contact between the moon base's comm station and the Earth ----------
+// Glowing wave packets fly up to the Earth (cyan) and back down to the dish (gold) all the time; each arrival
+// makes a ring of light. SVG + SMIL (animateMotion), so it is light and runs on every phone.
+function commSVG() {
+  const up = 'M96,176 Q190,70 300,74', down = 'M304,92 Q214,128 106,186';
+  const packet = (path, color, begin, dur) => `<g filter="url(#cmGlow)" opacity="0">
+      <path d="M-4,-11 A13,13 0 0 1 -4,11 M3,-16 A19,19 0 0 1 3,16 M10,-21 A25,25 0 0 1 10,21" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
+      <animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" rotate="auto" path="${path}"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
+  const ring = (cx, cy, r0, r1, color, begin, dur) => `<circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="${color}" stroke-width="3" filter="url(#cmGlow)" opacity="0">
+      <animate attributeName="r" values="${r0};${r1};${r1}" keyTimes="0;.4;1" dur="${dur / 3}s" begin="${begin}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".95;0;0" keyTimes="0;.4;1" dur="${dur / 3}s" begin="${begin}s" repeatCount="indefinite"/></circle>`;
+  const D = 2.4, stars = Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 97) % 400}" cy="${(i * 53) % 170}" r="${(i % 3) * 0.5 + 0.6}" fill="#fff" opacity="${0.4 + (i % 4) * 0.15}"/>`).join('');
+  return `<svg class="comm-scene" viewBox="0 0 400 260" aria-label="תחנת התקשורת בירח מדברת עם כדור הארץ">
+    <defs>
+      <filter id="cmGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="cmEarth" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#9fe3ff"/><stop offset=".6" stop-color="#2a7fd0"/><stop offset="1" stop-color="#0b3a75"/></radialGradient>
+      <radialGradient id="cmHalo" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#7fd0f0" stop-opacity=".55"/><stop offset="1" stop-color="#7fd0f0" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="260" rx="22" fill="#070b22"/>${stars}
+    <circle cx="318" cy="70" r="58" fill="url(#cmHalo)"/>
+    <circle cx="318" cy="70" r="42" fill="url(#cmEarth)"/>
+    <path d="M296,52 q14,-12 28,-2 q8,12 -6,18 q-16,4 -22,-16 Z M326,84 q16,-6 24,6 q-8,14 -22,10 Z" fill="#3cb371"/>
+    <path d="M286,74 q20,-8 40,2 M300,98 q16,-6 30,0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55" fill="none"/>
+    <path d="${up}" fill="none" stroke="#7fe0ff" stroke-width="2" stroke-dasharray="3 9" opacity=".45" filter="url(#cmGlow)"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1s" repeatCount="indefinite"/></path>
+    <path d="${down}" fill="none" stroke="#ffd84a" stroke-width="2" stroke-dasharray="3 9" opacity=".4" filter="url(#cmGlow)"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1s" repeatCount="indefinite"/></path>
+    <path d="M0,214 Q120,186 230,204 T400,196 V260 H0 Z" fill="#a39e94"/><path d="M0,226 Q140,206 260,222 T400,214 V260 H0 Z" fill="#8b867c"/>
+    <ellipse cx="200" cy="236" rx="26" ry="6" fill="#77736a"/><ellipse cx="330" cy="226" rx="16" ry="4" fill="#77736a"/>
+    <g transform="translate(84,198)">
+      <rect x="-14" y="-6" width="28" height="12" rx="3" fill="#cfd6e4" stroke="#2d3454" stroke-width="2.5"/>
+      <path d="M0,-6 V-26" stroke="#2d3454" stroke-width="4"/>
+      <g transform="translate(2,-30) rotate(-38)"><path d="M-20,0 A20,10 0 0 0 20,0 Z" fill="#e9eef7" stroke="#2d3454" stroke-width="2.5"/><path d="M0,-2 V-14" stroke="#2d3454" stroke-width="2.5"/><circle cx="0" cy="-15" r="3.2" fill="#f05478" filter="url(#cmGlow)"><animate attributeName="opacity" values="1;.3;1" dur="1s" repeatCount="indefinite"/></circle></g>
+    </g>
+    ${[0, 0.8, 1.6].map(b => packet(up, '#7fe0ff', b, D)).join('')}
+    ${[0.4, 1.2, 2.0].map(b => packet(down, '#ffd84a', b, D)).join('')}
+    ${ring(318, 70, 44, 66, '#7fe0ff', D * 0.9, D)}${ring(102, 172, 8, 34, '#ffd84a', D * 0.9 + 0.4, D)}
+    <g class="cm-say"><rect x="10" y="122" width="128" height="24" rx="12" fill="#7fe0ff"/><text x="74" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#07203a">שלום, כדור הארץ!</text></g>
+    <g class="cm-say two"><rect x="236" y="124" width="128" height="24" rx="12" fill="#ffd84a"/><text x="300" y="141" text-anchor="middle" font-size="13" font-weight="800" fill="#3a2a00">שומעים אתכם, הירח!</text></g>
+  </svg>`;
+}
+
 function finale(score, n, stars) {
   Sound.win(); setTimeout(() => Sound.win(), 700); confetti(200);
   h(`<div class="finale">
-      <svg viewBox="-200 -90 400 130" width="320" aria-hidden="true">${STATIONS.map((st, i) => `<g transform="translate(${-160 + i * 80},0) scale(.85)">${moduleSVG(st.part, true)}</g>`).join('')}</svg>
+      ${commSVG()}
+      <svg viewBox="-200 -90 400 130" width="280" aria-hidden="true">${STATIONS.map((st, i) => `<g transform="translate(${-160 + i * 80},0) scale(.85)">${moduleSVG(st.part, true)}</g>`).join('')}</svg>
       <h1>הבסיס על הירח מוכן! 🌙</h1>
+      ${nextPartHTML(CFG.id)}
       <p class="sub" style="font-size:1.25rem">כיפת מגורים, חממה, פאנלים סולריים, מחסן קרח ותחנת תקשורת – הכל עומד!<br>מהנדסי ירח מעולים!</p>
       <div class="result-stars">${starsHTML(stars)}</div>
       <p class="sub">${score} תשובות נכונות מתוך ${n} בבדיקה האחרונה · סה״כ ${totalStars()} ⭐</p>
-      <div class="row"><button class="btn green" data-go="#/">לבסיס שלי 🌙</button><button class="btn" data-go="#/explore">🔭 סיור בירח</button><a class="btn" href="${partURL('g4-b12-p1')}">להמשך: כורים אבני חן בשביטים! ☄️</a></div>
+      <div class="row"><button class="btn green" data-go="#/">לבסיס שלי 🌙</button><button class="btn" data-go="#/explore">🔭 סיור בירח</button></div>
       ${donateLine()}
     </div>`);
 }

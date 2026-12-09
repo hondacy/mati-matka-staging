@@ -4,7 +4,7 @@
 // "גרסת בדיקה" badge shows – tapping it opens the test drawer (js/devtools.js) – and (by tools/deploy.sh --staging)
 // Google Tag Manager is not loaded at all.
 // BUILD is stamped by tools/deploy.sh: "<source commit> <date>".
-const BUILD = 'dbb1355 2026-12-09';
+const BUILD = 'ee5b820 2026-12-09';
 const ENV = { staging: /-staging(\/|$)/.test(location.pathname) };
 if (ENV.staging) {
   const P = 'stg:', S = Storage.prototype, get = S.getItem, set = S.setItem, del = S.removeItem;

@@ -1,6 +1,6 @@
 // Caches the app shell so the site opens fast and works offline.
 // Videos are not cached here (they stream from the server).
-const CACHE = 'mm-shell-v34';
+const CACHE = 'mm-shell-v35';
 const SHELL = [
   'js/env.js',
   // the hub + shared engine

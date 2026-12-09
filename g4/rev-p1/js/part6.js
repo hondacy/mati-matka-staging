@@ -171,6 +171,7 @@ function viewMap() {
       <button class="btn ghost" id="muteBtn">${Sound.muted ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'}</button>
       <a class="btn ghost" href="${partURL('g4-geo-p1')}">⬅ לחלק ה׳: בונים עיר בחלל!</a>
     </div>
+    ${STATIONS.every(st => !hasContent(st) || complete(st)) ? nextPartHTML(CFG.id) : ''}
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
     <button class="to-list" id="toList" aria-label="גלילה לאימונים"><span>לאימונים</span><b>👇</b></button>
     ${catHTML()}`);
@@ -406,6 +407,7 @@ function finale(score, n, stars) {
   h(`<div class="finale">
       <div class="finale-gems" style="font-size:3rem">🏠🪴📺🐈🎮</div>
       <h1>הבית שלכם בחלל מוכן! 🏠</h1>
+      ${nextPartHTML(CFG.id)}
       <p class="sub" style="font-size:1.25rem">עברתם על כל מה שלמדנו – הטיל, הירח, השביט והתחנה.<br>ואפשר להמשיך להתאמן, לאסוף ⚙️ ולעצב עוד!</p>
       <div class="result-stars">${starsHTML(stars)}</div>
       <p class="sub">סה״כ ${totalStars()} ⭐ · ${s.practiced || 0} סבבי אימון · ${Object.keys(s.items).length} פריטים בבית</p>

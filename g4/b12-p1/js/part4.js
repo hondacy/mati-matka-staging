@@ -150,6 +150,7 @@ function viewMap() {
       <button class="btn ghost" id="muteBtn">${Sound.muted ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'}</button>
       <a class="btn ghost" href="${partURL('g4-b11-p1')}">⬅ לחלק ג׳: בונים בסיס על הירח!</a>
     </div>
+    ${STATIONS.every(st => !hasContent(st) || complete(st)) ? nextPartHTML(CFG.id) : ''}
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
     ${coreHTML()}
     ${robotHTML()}`);
@@ -369,10 +370,11 @@ function finale(score, n, stars) {
   h(`<div class="finale">
       <div class="finale-gems">${['diamond', 'ruby', 'sapphire', 'emerald', 'amethyst', 'topaz'].map(id => gemSVG(id, 54, 'bob')).join('')}</div>
       <h1>כל השביט נכרה! 💎</h1>
+      ${nextPartHTML(CFG.id)}
       <p class="sub" style="font-size:1.25rem">תפסתם את השביט, העמסתם עגלות, מצאתם גבישים ראשוניים, מיינתם את האוצר – והגעתם עד הלב שלו!<br>כורים מעולים!</p>
       <div class="result-stars">${starsHTML(stars)}</div>
       <p class="sub">${score} תשובות נכונות מתוך ${n} בבדיקה האחרונה · סה״כ ${totalStars()} ⭐ · ${total} 💎 בתיבה</p>
-      <div class="row"><button class="btn green" data-go="#/">למכרה שלי ⛏️</button><button class="btn" data-go="#/chest">🧰 תיבת האוצר</button><a class="btn" href="${partURL('g4-geo-p1')}">להמשך: בונים עיר בחלל! 🛰️</a></div>
+      <div class="row"><button class="btn green" data-go="#/">למכרה שלי ⛏️</button><button class="btn" data-go="#/chest">🧰 תיבת האוצר</button></div>
       ${donateLine()}
     </div>`);
 }

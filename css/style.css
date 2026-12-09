@@ -605,3 +605,14 @@ img[src$="mascot.svg"] { cursor: pointer; }
 .cal .cd { padding: 6px 0; min-height: 36px; font-size: 1rem; }
 .cal .cd.mark { outline: 3px solid #f05478; }
 .opt .shape, .options .shape { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+/* the "next part" card under each finish message */
+.next-part { display: flex; align-items: center; gap: 12px; max-width: 420px; margin: 14px auto; padding: 10px 14px; border-radius: 20px; text-decoration: none; color: #2d3454;
+  background: linear-gradient(135deg, #fff6c4, #ffc83c); border: 3px solid #2d3454; box-shadow: 0 6px 0 #c98a00, 0 0 0 0 rgba(255,200,60,.7); animation: nextGlow 1.8s ease-in-out infinite; }
+.next-part img { width: 58px; height: 58px; border-radius: 14px; flex: none; }
+.next-part span { flex: 1; display: flex; flex-direction: column; text-align: right; }
+.next-part small { font-weight: 700; opacity: .8; }
+.next-part b { font-size: 1.25rem; }
+.next-part i { font-style: normal; font-size: 1.8rem; animation: nextPoint 1s ease-in-out infinite; }
+@keyframes nextGlow { 50% { box-shadow: 0 6px 0 #c98a00, 0 0 0 10px rgba(255,200,60,0); } }
+@keyframes nextPoint { 50% { transform: translateX(-6px); } }

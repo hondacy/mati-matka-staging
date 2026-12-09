@@ -109,6 +109,7 @@ function viewMap() {
     <div class="row"><button class="btn ghost" id="muteBtn">${Sound.muted ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'}</button>
       ${skinButtonHTML('fish')}
       <a class="btn ghost" href="${partURL('g4-b10-p1')}">⬅ לחלק א': בונים את טיל החץ!</a></div>
+    ${STATIONS.every(st => !hasContent(st) || complete(st)) ? nextPartHTML(CFG.id) : ''}
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
     ${bunnyHTML()}${fishHTML()}`);
   $('#muteBtn').onclick = (e) => { const m = Sound.toggleMute(); e.target.textContent = m ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'; };
@@ -311,10 +312,11 @@ function finale(score, n, stars) {
   h(`<div class="finale">
       <div class="finale-burst"></div>
       <h1>כל המטרות יורטו! 💥</h1>
+      ${nextPartHTML(CFG.id)}
       <p class="sub" style="font-size:1.25rem">ניווטתם את הטיל בחלל ופגעתם בכל 5 המטרות הזזות.<br>טייסים מעולים!</p>
       <div class="result-stars">${starsHTML(stars)}</div>
       <p class="sub">${score} תשובות נכונות מתוך ${n} בבדיקה האחרונה · סה״כ ${totalStars()} ⭐</p>
-      <div class="row"><button class="btn green" data-go="#/">לצפות ביירוט האחרון 🚀</button><a class="btn" href="${partURL('g4-b11-p1')}">להמשך: בונים בסיס על הירח! 🌙</a></div>
+      <div class="row"><button class="btn green" data-go="#/">לצפות ביירוט האחרון 🚀</button></div>
       ${donateLine()}
     </div>`);
 }

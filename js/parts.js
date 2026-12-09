@@ -50,6 +50,12 @@ const HUB_TITLE = APP_NAME;
 const SERIES = 'שבילים פלוס';
 const partInfo = (id) => PARTS.find(p => p.id === id);
 const partURL = (id) => ROOT + partInfo(id).path;   // absolute link to another part
+// the big "next part" card under the finish message of every part (the last part leads back to the home screen)
+function nextPartHTML(id) {
+  const i = PARTS.findIndex(p => p.id === id), n = PARTS[i + 1];
+  if (!n) return `<a class="next-part last" href="${ROOT}"><img src="${ROOT}img/mascot.svg" alt=""><span><small>סיימתם את כל החלקים! 🏆</small><b>חזרה למסך הבית</b></span><i>🏠</i></a>`;
+  return `<a class="next-part" href="${partURL(n.id)}" onclick="track('next_part', { to: '${n.id}' })"><img src="${ROOT}${n.icon}" alt=""><span><small>החלק הבא – ${n.label}</small><b>${n.title}</b></span><i>👈</i></a>`;
+}
 // progress of any part, read straight from its localStorage key (works from the hub too)
 function partProgress(p) {
   let st = {};

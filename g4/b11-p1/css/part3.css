@@ -86,3 +86,9 @@ body.pan-away .alien, body.pan-away .alien-hint, body.pan-away .space-bubble { o
 
 .all-done { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap;
   background: rgba(255,226,138,.95); color: #6a3b00; font-weight: 800; padding: 6px 16px; border-radius: 999px; }
+
+/* the finale's radio contact scene */
+.comm-scene { display: block; width: 100%; max-width: 440px; margin: 0 auto 8px; border-radius: 22px; box-shadow: 0 0 0 3px rgba(127,224,255,.35), 0 0 30px rgba(127,224,255,.25); }
+.comm-scene .cm-say { opacity: 0; animation: cmSay 4.8s ease-in-out infinite; }
+.comm-scene .cm-say.two { animation-delay: 2.4s; }
+@keyframes cmSay { 0%, 8% { opacity: 0; transform: translateY(6px); } 15%, 40% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; } }

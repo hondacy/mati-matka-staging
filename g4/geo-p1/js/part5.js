@@ -84,6 +84,7 @@ function viewMap() {
       <button class="btn ghost" id="muteBtn">${Sound.muted ? '🔇 צלילים כבויים' : '🔊 צלילים פועלים'}</button>
       <a class="btn ghost" href="${partURL('g4-b12-p1')}">⬅ לחלק ד׳: כורים אבני חן בשביטים!</a>
     </div>
+    ${STATIONS.every(st => !hasContent(st) || complete(st)) ? nextPartHTML(CFG.id) : ''}
     <button class="parents-link" data-go="#/parents">לוח ההורים</button>
     <button class="to-list" id="toList" aria-label="גלילה אל שלבי הבנייה"><span>שלבי הבנייה</span><b>👇</b></button>
     ${catHTML()}`);
@@ -320,10 +321,11 @@ function finale(score, n, stars) {
   h(`<div class="finale">
       <div class="st-wrap fin"><canvas class="st3d" aria-label="התחנה שבניתם"></canvas></div>
       <h1>העיר בחלל מוכנה! 🏙️</h1>
+      ${nextPartHTML(CFG.id)}
       <p class="sub" style="font-size:1.25rem">תכננתם את השיגורים, הרכבתם שלד, ריצפתם, עיצבתם חלונות סימטריים, קיפלתם ארגזים ומילאתם מכלים –<br>ועכשיו יש עיר שלמה בחלל!</p>
       <div class="result-stars">${starsHTML(stars)}</div>
       <p class="sub">${score} תשובות נכונות מתוך ${n} בבדיקה האחרונה · סה״כ ${totalStars()} ⭐ · ${ST().mods.length} מודולים · ${t.people} תושבים</p>
-      <div class="row"><button class="btn green" data-go="#/build">🛠️ להמשיך לבנות</button><button class="btn" data-go="#/">לתחנה שלי 🛰️</button><a class="btn" href="${partURL('g4-rev-p1')}">להמשך: הבית שלי בחלל! 🏠</a></div>
+      <div class="row"><button class="btn green" data-go="#/build">🛠️ להמשיך לבנות</button><button class="btn" data-go="#/">לתחנה שלי 🛰️</button></div>
       ${donateLine()}
     </div>`);
   viewer3d = S3.viewer($('.st3d'), { dist: 30, spin: 0.008 });
